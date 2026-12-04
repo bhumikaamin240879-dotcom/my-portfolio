@@ -1,144 +1,424 @@
-import { motion } from 'framer-motion';
-import { Terminal, Lock, FolderHeart, Globe, Shield } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Bell,
+  CheckCircle2,
+  ExternalLink,
+  Eye,
+  FileEdit,
+  Layers,
+  Lock,
+  ShieldAlert,
+  ShieldCheck,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { portfolioData, type ProjectItem } from '../data/portfolioData';
+import { GithubIcon } from './SocialIcons';
 
-const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
+function ProjectVisualPreview({
+  kind,
+  large = false,
+}: {
+  kind: ProjectItem['previewKind'];
+  large?: boolean;
+}) {
+  const heightClass = large ? 'h-56 sm:h-64' : 'h-48';
 
-const getProjectIcon = (id: string) => {
-  switch (id) {
-    case 'my-notes':
-      return <FolderHeart className="w-10 h-10 text-brand-purple" />;
-    case 'bashbox':
-      return <Terminal className="w-10 h-10 text-brand-cyan" />;
-    case 'brute-force':
-      return <Lock className="w-10 h-10 text-brand-orange" />;
-    case 'portfolio':
-      return <Globe className="w-10 h-10 text-brand-blue" />;
-    default:
-      return <Shield className="w-10 h-10 text-brand-blue" />;
+  if (kind === 'fixigo') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#091229] via-[#131a3a] to-[#1d1238] p-4 flex flex-col justify-between overflow-hidden select-none`}
+      >
+        <div className="flex items-center justify-between text-[10px] text-slate-300 border-b border-white/10 pb-2">
+          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-violet-300">
+            <Wrench className="w-3 h-3 text-violet-400" />
+            FIXIGO PLATFORM
+          </div>
+          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-semibold">
+            5th Sem • Ongoing
+          </span>
+        </div>
+
+        <div className="my-auto flex items-center justify-center">
+          <div className="w-full rounded-xl bg-white/8 border border-violet-400/25 p-3.5 flex items-center gap-3.5 backdrop-blur-sm">
+            <div className="w-11 h-11 rounded-xl bg-violet-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div className="space-y-1 min-w-0">
+              <p className="text-xs font-semibold text-white truncate">
+                Verified Home Service Professionals
+              </p>
+              <p className="text-[10px] text-slate-300 leading-snug">
+                Smart, secure &amp; cost-effective personal service platform
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+          <span>Role: Cyber Security</span>
+          <span className="text-violet-300 font-medium">Minor Project</span>
+        </div>
+      </div>
+    );
   }
-};
 
-const getProjectGradient = (id: string) => {
-  switch (id) {
-    case 'my-notes':
-      return 'from-purple-100 to-pink-50';
-    case 'bashbox':
-      return 'from-cyan-100 to-blue-50';
-    case 'brute-force':
-      return 'from-orange-100 to-amber-50';
-    case 'portfolio':
-      return 'from-blue-100 to-indigo-50';
-    default:
-      return 'from-slate-100 to-slate-50';
+  if (kind === 'brute-force') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#0d1629] via-[#1a1333] to-[#240e27] p-4 flex flex-col justify-between overflow-hidden select-none`}
+      >
+        <div className="flex items-center justify-between text-[10px] text-slate-300 border-b border-white/10 pb-2">
+          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-rose-300">
+            <Lock className="w-3 h-3 text-rose-400" />
+            BRUTE FORCE SIMULATOR
+          </div>
+          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[9px] font-semibold">
+            4th Sem
+          </span>
+        </div>
+
+        <div className="my-auto grid grid-cols-1 gap-2.5">
+          <div className="rounded-xl bg-white/8 border border-rose-400/30 p-3 flex items-center gap-3 backdrop-blur-sm">
+            <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/35 flex items-center justify-center text-rose-300 shrink-0">
+              <ShieldAlert className="w-5 h-5" />
+            </div>
+            <div className="space-y-1 min-w-0">
+              <p className="text-xs font-semibold text-white truncate">
+                Failed Attempt Monitor (5/5 Trigger)
+              </p>
+              <p className="text-[10px] text-slate-300 leading-snug">
+                Tracks failed logins &amp; sends automated SMTP Security Alert emails
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+          <span>Python • Flask • Flask-Mail</span>
+          <span className="text-rose-300 font-medium">Auth Security Demo</span>
+        </div>
+      </div>
+    );
   }
-};
+
+  return (
+    <div
+      className={`relative w-full ${heightClass} bg-gradient-to-br from-[#120428] via-[#1b083b] to-[#08122b] p-4 flex flex-col justify-between overflow-hidden select-none`}
+    >
+      <div className="flex items-center justify-between text-[10px] text-violet-200/80 border-b border-white/10 pb-2">
+        <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-cyan-300">
+          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+          MY NOTES APP
+        </div>
+        <span className="px-2 py-0.5 rounded bg-white/10 text-[9px] text-violet-200">
+          3rd Sem
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2.5 my-auto py-2">
+        <div className="rounded-xl bg-white/10 border border-pink-400/35 p-2.5 space-y-1.5 backdrop-blur-sm">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-cyan-300">
+            <FileEdit className="w-3 h-3" />
+            <span>Personal Note</span>
+          </div>
+          <div className="h-1.5 w-4/5 rounded bg-white/25" />
+          <div className="h-1.5 w-3/5 rounded bg-white/15" />
+          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-300">
+            Custom Font &amp; Link
+          </span>
+        </div>
+
+        <div className="rounded-xl bg-white/10 border border-cyan-400/35 p-2.5 space-y-1.5 backdrop-blur-sm">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-300">
+            <Bell className="w-3 h-3" />
+            <span>Task Reminder</span>
+          </div>
+          <div className="h-1.5 w-3/4 rounded bg-white/25" />
+          <div className="h-1.5 w-2/3 rounded bg-white/15" />
+          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-violet-400/25 text-violet-200">
+            Web Audio Alert
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+        <span>HTML • CSS • LocalStorage</span>
+        <span className="text-cyan-300 font-medium">Notes + Reminders</span>
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
   const { projects } = portfolioData;
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    if (selectedProject) {
+      window.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedProject]);
 
   return (
-    <section id="projects" className="py-24 bg-white relative border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center space-y-3 mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl font-bold text-slate-900"
-          >
-            My Real <span className="gradient-text gradient-blue-purple font-display">Projects</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="h-1 w-20 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full"
-          />
+    <section
+      id="projects"
+      className="py-24 relative bg-slate-50/70 dark:bg-[#090f20] border-t border-slate-200/80 dark:border-slate-800/80"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center space-y-3 mb-16">
+          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+            Academic &amp; Personal Builds
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            My <span className="text-accent-gradient">Projects</span>
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Projects developed across my 3rd, 4th, and 5th semesters in Cyber Security, Python, and Web apps.
+          </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {projects.map((proj, idx) => (
-            <motion.div
-              key={proj.id}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {projects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="premium-card flex flex-col h-full overflow-hidden group"
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
             >
-              {/* Header Container (Premium Gradients + Floating Icons, No Images) */}
-              <div className={`relative aspect-video w-full overflow-hidden border-b border-slate-100 bg-gradient-to-br ${getProjectGradient(proj.id)} flex items-center justify-center`}>
-                <div className="absolute inset-0 light-grid opacity-25" />
-                
-                {/* Styled Floating Icon */}
-                <div className="relative z-10 p-4 rounded-2xl bg-white/90 border border-slate-200/50 shadow-md group-hover:scale-110 transition-transform duration-300">
-                  {getProjectIcon(proj.id)}
+              <div>
+                <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+                  <div className="transition-transform duration-500 group-hover:scale-[1.02]">
+                    <ProjectVisualPreview kind={project.previewKind} />
+                  </div>
                 </div>
-              </div>
 
-              {/* Content Box */}
-              <div className="p-5 flex flex-col flex-1 justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="font-display font-bold text-base text-slate-900 group-hover:text-brand-blue transition-colors">
-                    {proj.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-sans leading-relaxed line-clamp-4">
-                    {proj.desc}
+                <div className="p-6 space-y-4">
+                  <div className="space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">
+                        {project.title}
+                      </h3>
+                      <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-violet-600/10 dark:bg-violet-500/15 border border-violet-500/20 text-[10px] font-semibold text-violet-700 dark:text-violet-300">
+                        {project.semester}
+                      </span>
+                    </div>
+                    <p className="text-xs font-medium text-violet-600 dark:text-violet-400">
+                      {project.tagline}
+                    </p>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {project.shortDescription}
                   </p>
-                </div>
 
-                <div className="space-y-4 pt-1">
-                  {/* Tech Badges */}
-                  <div className="flex flex-wrap gap-1">
-                    {proj.tags.map((tag) => (
-                      <span 
-                        key={tag} 
-                        className="text-[10px] px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-medium font-display"
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Key Features
+                    </p>
+                    <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                      {project.features.slice(0, 3).map((feature) => (
+                        <li key={feature} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-violet-500 shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 text-[11px] font-medium text-slate-700 dark:text-slate-200"
                       >
-                        {tag}
+                        {tech}
                       </span>
                     ))}
                   </div>
-
-                  {/* Actions buttons */}
-                  <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 py-2 px-3 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 hover:text-slate-950 font-bold font-display text-[10px] uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      Code
-                    </a>
-                    
-                    {proj.demo && (
-                      <a
-                        href={proj.demo}
-                        className="flex-1 py-2 px-3 rounded-full bg-brand-blue hover:bg-brand-blue/90 text-white font-bold font-display text-[10px] uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        Demo
-                      </a>
-                    )}
-                  </div>
                 </div>
               </div>
-            </motion.div>
+
+              <div className="px-6 pb-6 pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition-all shadow-sm shadow-violet-600/20 cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>View Details</span>
+                </button>
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold transition-colors"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-violet-500/30 text-violet-700 dark:text-violet-300 hover:bg-violet-500/10 text-xs font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>
+
+      {/* Project Details Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0d1428] border border-slate-200 dark:border-slate-700/80 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
+                className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <ProjectVisualPreview kind={selectedProject.previewKind} large />
+
+              <div className="p-6 sm:p-8 space-y-6">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3
+                      id="project-modal-title"
+                      className="text-2xl font-bold text-slate-900 dark:text-white"
+                    >
+                      {selectedProject.title}
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded-full bg-violet-600/10 dark:bg-violet-500/15 border border-violet-500/25 text-xs font-medium text-violet-700 dark:text-violet-300">
+                      {selectedProject.semester}
+                    </span>
+                    {selectedProject.role && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Role: {selectedProject.role}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm font-medium text-violet-600 dark:text-violet-400">
+                    {selectedProject.tagline}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Overview
+                  </h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {selectedProject.fullDescription}
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Key Features
+                  </h4>
+                  <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
+                    {selectedProject.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Technologies</span>
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition-colors"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                        <span>View GitHub Repository</span>
+                      </a>
+                    )}
+                    {!selectedProject.githubUrl && (
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Ongoing 5th semester minor project.
+                      </span>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -1,149 +1,218 @@
 import { motion } from 'framer-motion';
-import { Terminal, Shield, Cloud, BookOpen, Sparkles, Music, Palette } from 'lucide-react';
+import {
+  BookOpen,
+  Compass,
+  Cpu,
+  GraduationCap,
+  HeartHandshake,
+  Languages,
+  MapPin,
+  Target,
+} from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-const FOCUS_AREAS = [
-  {
-    icon: Shield,
-    title: 'Cyber Security',
-    desc: 'Deeply interested in securing environments, understanding cryptography, and educational simulations of attacks.',
-    color: 'text-brand-blue bg-brand-blue/5 border-brand-blue/10',
-  },
-  {
-    icon: Terminal,
-    title: 'Python Scripting',
-    desc: 'Designing utilities, custom application backends, and simple operating system shell tools using C and Python.',
-    color: 'text-brand-cyan bg-brand-cyan/5 border-brand-cyan/10',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud Computing',
-    desc: 'Learning key infrastructure services, virtualization, database models, and cloud security frameworks.',
-    color: 'text-brand-purple bg-brand-purple/5 border-brand-purple/10',
-  },
-];
-
 export default function About() {
-  const { aboutText, strengths, hobbies } = portfolioData.personalInfo;
+  const { about, education, personal } = portfolioData;
 
   return (
-    <section id="about" className="py-24 bg-white relative border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center space-y-3 mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl font-bold text-slate-900"
-          >
-            About <span className="gradient-text gradient-blue-purple font-display">Me</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="h-1 w-20 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto rounded-full"
-          />
+    <section
+      id="about"
+      className="py-24 relative bg-slate-50/70 dark:bg-[#090f20] border-t border-slate-200/80 dark:border-slate-800/80"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center space-y-3 mb-16">
+          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+            Background & Profile
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            About <span className="text-accent-gradient">Me</span>
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Academic foundation, career objectives, technical focus, and continuous learning path.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Left Side: Story & Callouts */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Introduction, Objective, Interests & Strengths */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-7 space-y-6"
           >
-            <h3 className="text-2xl font-bold font-display text-slate-900">
-              Passionate about building software, securing networks, and cloud learning.
-            </h3>
-            
-            <div className="space-y-4 text-slate-600 leading-relaxed font-sans text-sm sm:text-base">
-              {aboutText.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
+            <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-violet-600/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  Personal Introduction
+                </h3>
+              </div>
+
+              <div className="space-y-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {about.introduction.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+
+              {/* Career Objective Box */}
+              <div className="p-4 rounded-xl bg-violet-600/8 dark:bg-violet-500/10 border border-violet-500/20 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                  <Target className="w-4 h-4" />
+                  <span>Career Objective</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {personal.careerObjective}
+                </p>
+              </div>
             </div>
 
-            {/* Strengths & Hobbies block */}
-            <div className="grid sm:grid-cols-2 gap-4 pt-4">
-              <div className="premium-card p-5 space-y-3">
-                <div className="flex items-center gap-2 text-brand-blue">
-                  <Sparkles className="w-5 h-5" />
-                  <span className="font-display font-bold text-xs uppercase tracking-wider text-slate-800">Strengths</span>
+            {/* Technical Focus, Soft Skills, Learning Interests */}
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div className="glass-card rounded-2xl p-6 space-y-3.5">
+                <div className="flex items-center gap-2.5 text-violet-600 dark:text-violet-300">
+                  <Cpu className="w-5 h-5" />
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+                    Technical Focus
+                  </h4>
                 </div>
-                <ul className="space-y-1.5 text-xs text-slate-600 font-medium list-disc list-inside pl-1">
-                  {strengths.map((str, idx) => (
-                    <li key={idx}>{str}</li>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  {about.technicalSummary.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0" />
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="premium-card p-5 space-y-3">
-                <div className="flex items-center gap-2 text-brand-purple">
-                  <BookOpen className="w-5 h-5" />
-                  <span className="font-display font-bold text-xs uppercase tracking-wider text-slate-800">Hobbies</span>
+              <div className="glass-card rounded-2xl p-6 space-y-3.5">
+                <div className="flex items-center gap-2.5 text-violet-600 dark:text-violet-300">
+                  <HeartHandshake className="w-5 h-5" />
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+                    Strengths
+                  </h4>
                 </div>
-                <div className="flex flex-wrap gap-2 pt-0.5">
-                  {hobbies.includes('Listening to music') && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold">
-                      <Music className="w-3.5 h-3.5" /> Music
+                <div className="flex flex-wrap gap-2">
+                  {about.strengths.map((strength) => (
+                    <span
+                      key={strength}
+                      className="px-3 py-1.5 rounded-lg bg-violet-600/10 dark:bg-violet-500/15 border border-violet-500/20 text-xs font-semibold text-violet-700 dark:text-violet-200"
+                    >
+                      {strength}
                     </span>
-                  )}
-                  {hobbies.includes('Drawing') && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-100 text-pink-700 text-xs font-semibold">
-                      <Palette className="w-3.5 h-3.5" /> Drawing
+                  ))}
+                </div>
+              </div>
+
+              <div className="glass-card rounded-2xl p-6 space-y-3.5">
+                <div className="flex items-center gap-2.5 text-violet-600 dark:text-violet-300">
+                  <Compass className="w-5 h-5" />
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+                    Learning Interests
+                  </h4>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {about.learningInterests.map((interest) => (
+                    <span
+                      key={interest}
+                      className="px-3 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200"
+                    >
+                      {interest}
                     </span>
-                  )}
-                  {hobbies.map((h, i) => {
-                    if (h !== 'Listening to music' && h !== 'Drawing') {
-                      return (
-                        <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-100 text-slate-700 text-xs font-semibold">
-                          {h}
-                        </span>
-                      );
-                    }
-                    return null;
-                  })}
+                  ))}
+                </div>
+              </div>
+
+              <div className="glass-card rounded-2xl p-6 space-y-3.5">
+                <div className="flex items-center gap-2.5 text-violet-600 dark:text-violet-300">
+                  <Languages className="w-5 h-5" />
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-slate-900 dark:text-white">
+                    Languages & Hobbies
+                  </h4>
+                </div>
+                <div className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <p>
+                    <strong className="text-slate-800 dark:text-slate-200">Languages:</strong>{' '}
+                    {about.languages.join(', ')}
+                  </p>
+                  <p>
+                    <strong className="text-slate-800 dark:text-slate-200">Hobbies:</strong>{' '}
+                    {about.hobbies.join(', ')}
+                  </p>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Side: Core Focus Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            {FOCUS_AREAS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="premium-card p-6 flex gap-4 transition-all duration-300 group"
-                >
-                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${item.color}`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <h4 className="font-display font-bold text-base text-slate-900 group-hover:text-brand-blue transition-colors">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-slate-500 font-sans leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+          {/* Right Column: Educational Background */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="lg:col-span-5 space-y-5"
+          >
+            <div className="flex items-center gap-3 px-1">
+              <div className="w-10 h-10 rounded-xl bg-violet-600/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  Educational Background
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Verified academic record
+                </p>
+              </div>
+            </div>
 
+            <div className="space-y-4">
+              {education.map((edu, idx) => (
+                <div key={idx} className="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <h4 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                        {edu.degree}
+                      </h4>
+                      <p className="text-xs font-medium text-violet-600 dark:text-violet-300">
+                        {edu.institution}
+                      </p>
+                    </div>
+                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                      {edu.duration}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span>{edu.boardOrUniversity}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3 h-3" />
+                      {edu.location}
+                    </span>
+                    {edu.score && (
+                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                        Score: {edu.score}
+                      </span>
+                    )}
+                  </div>
+
+                  <ul className="pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    {edu.highlights.map((h, hIdx) => (
+                      <li key={hIdx} className="flex items-start gap-2">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

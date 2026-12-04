@@ -1,36 +1,68 @@
-import ParticlesBackground from './components/ParticlesBackground';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Certifications from './components/Certifications';
-import Education from './components/Education';
+import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
+import LoadingScreen from './components/LoadingScreen';
 
-function App() {
+export function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = localStorage.getItem('portfolio-theme-mode');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedCertId, setSelectedCertId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('portfolio-theme-mode', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 650);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="relative min-h-screen bg-[#fafafc] text-slate-800 font-sans overflow-x-hidden selection:bg-brand-blue selection:text-white">
-      {/* Dynamic Network Canvas Background */}
-      <ParticlesBackground />
+    <div className="min-h-screen bg-white dark:bg-[#060a17] text-slate-800 dark:text-slate-100 selection:bg-violet-600 selection:text-white">
+      <LoadingScreen visible={isLoading} />
 
-      {/* Sticky Header Navigation */}
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      {/* Main Page Layout Wrapper */}
-      <main className="relative z-10">
+      <main>
         <Hero />
         <About />
         <Skills />
         <Projects />
-        <Certifications />
-        <Education />
+        <Experience onViewCertificate={(id) => setSelectedCertId(id)} />
+        <Certifications
+          externalSelectedCertId={selectedCertId}
+          onClearExternalCert={() => setSelectedCertId(null)}
+        />
+        <Resume />
         <Contact />
       </main>
 
-      {/* Footer Navigation */}
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }
