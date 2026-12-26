@@ -68,9 +68,9 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
       }`}
     >
       {/* Top Scroll Progress Bar */}
-      <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-transparent">
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-violet-500 via-indigo-400 to-purple-500 transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-pink-500 via-violet-500 to-cyan-500 transition-[width] duration-75"
           style={{ width: `${scrollProgress * 100}%` }}
         />
       </div>
@@ -85,7 +85,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           }}
           className="flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="w-9 h-9 rounded-xl bg-violet-600/10 dark:bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-600 dark:text-violet-300 group-hover:border-violet-400/60 transition-colors">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-violet-500/25 group-hover:scale-105 transition-transform">
             <Shield className="w-4 h-4" />
           </span>
           <span className="font-display font-bold text-base sm:text-lg tracking-wider text-slate-900 dark:text-white whitespace-nowrap">
@@ -139,7 +139,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
-            className="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold tracking-wide shadow-md shadow-violet-600/20 transition-all cursor-pointer"
+            className="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 hover:brightness-110 text-white text-xs font-semibold tracking-wide shadow-md shadow-violet-600/25 transition-all cursor-pointer"
           >
             Hire / Connect
           </button>

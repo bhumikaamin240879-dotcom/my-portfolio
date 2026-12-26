@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import AnimatedBackground from './components/AnimatedBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -33,7 +35,7 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 650);
+    const timer = setTimeout(() => setIsLoading(false), 850);
     return () => clearTimeout(timer);
   }, []);
 
@@ -42,28 +44,31 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#060a17] text-slate-800 dark:text-slate-100 selection:bg-violet-600 selection:text-white">
-      <LoadingScreen visible={isLoading} />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-white dark:bg-[#060a17] text-slate-800 dark:text-slate-100 selection:bg-violet-600 selection:text-white">
+        <LoadingScreen visible={isLoading} />
+        <AnimatedBackground />
 
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience onViewCertificate={(id) => setSelectedCertId(id)} />
-        <Certifications
-          externalSelectedCertId={selectedCertId}
-          onClearExternalCert={() => setSelectedCertId(null)}
-        />
-        <Resume />
-        <Contact />
-      </main>
+        <main className="relative z-10">
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience onViewCertificate={(id) => setSelectedCertId(id)} />
+          <Certifications
+            externalSelectedCertId={selectedCertId}
+            onClearExternalCert={() => setSelectedCertId(null)}
+          />
+          <Resume />
+          <Contact />
+        </main>
 
-      <Footer />
-      <ScrollToTop />
-    </div>
+        <Footer />
+        <ScrollToTop />
+      </div>
+    </MotionConfig>
   );
 }
 

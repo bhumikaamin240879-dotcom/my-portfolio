@@ -13,6 +13,7 @@ import {
   type CertificateCategory,
   type CertificateItem,
 } from '../data/portfolioData';
+import { SectionHeading, TiltCard, type CardAccent } from './MotionPrimitives';
 
 interface CertificationsProps {
   externalSelectedCertId?: string | null;
@@ -70,23 +71,18 @@ export default function Certifications({
   return (
     <section
       id="certifications"
-      className="py-24 relative bg-slate-100/60 dark:bg-[#090f20] border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-24 relative bg-slate-50/55 dark:bg-[#090f20]/55 border-t border-slate-200/80 dark:border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-10">
-          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
-            Verified Credentials
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            Certifications <span className="text-accent-gradient">Gallery</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            {certifications.length} uploaded certificates across internship training, cyber security, cloud & AI, programming, and campus contests.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Verified Credentials"
+          titlePrefix="Certifications"
+          titleHighlight="Gallery"
+          subtitle={`${certifications.length} uploaded certificates across internship training, cyber security, cloud & AI, programming, and campus contests.`}
+          className="mb-10"
+        />
 
-        {/* Category Filter Pills */}
+        {/* Animated Category Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
@@ -100,15 +96,24 @@ export default function Certifications({
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
                   active
-                    ? 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20'
+                    ? 'text-white border-transparent'
                     : 'bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-violet-400/50'
                 }`}
               >
-                {category}{' '}
-                <span className={`ml-1 ${active ? 'text-violet-200' : 'text-slate-400'}`}>
-                  ({count})
+                {active && (
+                  <motion.span
+                    layoutId="activeCertCategory"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 shadow-md shadow-fuchsia-500/25"
+                  />
+                )}
+                <span className="relative z-10">
+                  {category}{' '}
+                  <span className={`ml-1 ${active ? 'text-violet-200' : 'text-slate-400'}`}>
+                    ({count})
+                  </span>
                 </span>
               </button>
             );
@@ -117,16 +122,29 @@ export default function Certifications({
 
         {/* Certificate Cards Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredCerts.map((cert, idx) => (
-            <motion.article
+          {filteredCerts.map((cert, idx) => {
+            const certAccents: Record<CertificateCategory, CardAccent> = {
+              Internship: 'emerald',
+              'Cyber Security': 'cyan',
+              'Cloud & AI': 'amber',
+              Programming: 'indigo',
+              'Competitions & Hackathons': 'pink',
+            };
+            const badgeColors: Record<CertificateCategory, string> = {
+              Internship: 'bg-emerald-600/90 text-white',
+              'Cyber Security': 'bg-sky-600/90 text-white',
+              'Cloud & AI': 'bg-amber-500/95 text-white',
+              Programming: 'bg-indigo-600/90 text-white',
+              'Competitions & Hackathons': 'bg-pink-600/90 text-white',
+            };
+            return (
+            <TiltCard
               key={cert.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
+              accent={certAccents[cert.category]}
+              delay={idx * 0.04}
+              className="rounded-2xl overflow-hidden flex flex-col justify-between group"
             >
+              <div className="flex flex-col justify-between h-full">
               <div>
                 {/* Small Certificate Preview */}
                 <button
@@ -147,7 +165,7 @@ export default function Certifications({
                       Quick Preview
                     </span>
                   </div>
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 backdrop-blur-sm text-white text-[10px] font-medium">
+                  <span className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full backdrop-blur-sm text-[10px] font-semibold shadow-sm ${badgeColors[cert.category]}`}>
                     {cert.category}
                   </span>
                 </button>
@@ -170,17 +188,21 @@ export default function Certifications({
               </div>
 
               <div className="px-5 pb-5 pt-2">
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => setSelectedCert(cert)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600/10 dark:bg-violet-500/15 hover:bg-violet-600 text-violet-700 dark:text-violet-200 hover:text-white border border-violet-500/25 hover:border-violet-600 text-xs font-semibold transition-all cursor-pointer"
+                  className="shine-on-hover w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600/10 dark:bg-violet-500/15 hover:bg-violet-600 text-violet-700 dark:text-violet-200 hover:text-white border border-violet-500/25 hover:border-violet-600 text-xs font-semibold transition-all cursor-pointer"
                 >
                   <Award className="w-3.5 h-3.5" />
                   <span>View Certificate</span>
-                </button>
+                </motion.button>
               </div>
-            </motion.article>
-          ))}
+              </div>
+            </TiltCard>
+            );
+          })}
         </div>
       </div>
 

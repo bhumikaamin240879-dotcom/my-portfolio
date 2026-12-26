@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Download, ExternalLink, FileCheck2, FileText } from 'lucide-react';
+import { SectionHeading } from './MotionPrimitives';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Resume() {
@@ -8,21 +9,15 @@ export default function Resume() {
   return (
     <section
       id="resume"
-      className="py-24 relative bg-white dark:bg-[#060a17] border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-24 relative bg-white/50 dark:bg-[#060a17]/50 border-t border-slate-200/80 dark:border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-14">
-          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
-            Curriculum Vitae
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            My <span className="text-accent-gradient">Resume</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            View my official uploaded PDF resume in a new tab, download a copy, or inspect the live preview below.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Curriculum Vitae"
+          titlePrefix="My"
+          titleHighlight="Resume"
+          subtitle="View my official uploaded PDF resume in a new tab, download a copy, or inspect the live preview below."
+        />
 
         {/* Action Card + Preview */}
         <motion.div
@@ -30,8 +25,12 @@ export default function Resume() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="glass-card rounded-3xl overflow-hidden max-w-5xl mx-auto"
+          className="relative glass-card rounded-3xl overflow-hidden max-w-5xl mx-auto"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-pink-500 via-violet-500 to-cyan-500"
+          />
           {/* Top Action Bar */}
           <div className="p-6 sm:p-8 border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-50/70 dark:bg-slate-900/50">
             <div className="flex items-start gap-4">
@@ -49,24 +48,28 @@ export default function Resume() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
+              <motion.a
                 href={personal.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-violet-600/20 transition-all"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="shine-on-hover inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 hover:brightness-110 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-fuchsia-500/25 transition-all"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>View Resume</span>
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href={personal.resumeUrl}
                 download={personal.resumeFileName}
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold transition-all"
               >
                 <Download className="w-4 h-4 text-violet-600 dark:text-violet-300" />
                 <span>Download Resume</span>
-              </a>
+              </motion.a>
             </div>
           </div>
 

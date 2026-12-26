@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { portfolioData, type ProjectItem } from '../data/portfolioData';
 import { GithubIcon } from './SocialIcons';
+import { SectionHeading, TiltCard, type CardAccent } from './MotionPrimitives';
 
 function ProjectVisualPreview({
   kind,
@@ -28,37 +29,37 @@ function ProjectVisualPreview({
   if (kind === 'fixigo') {
     return (
       <div
-        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#091229] via-[#131a3a] to-[#1d1238] p-4 flex flex-col justify-between overflow-hidden select-none`}
+        className={`relative w-full ${heightClass} bg-gradient-to-br from-violet-600 via-indigo-500 to-cyan-500 p-4 flex flex-col justify-between overflow-hidden select-none`}
       >
-        <div className="flex items-center justify-between text-[10px] text-slate-300 border-b border-white/10 pb-2">
-          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-violet-300">
-            <Wrench className="w-3 h-3 text-violet-400" />
+        <div className="flex items-center justify-between text-[10px] text-white/90 border-b border-white/25 pb-2">
+          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-white">
+            <Wrench className="w-3 h-3 text-cyan-200" />
             FIXIGO PLATFORM
           </div>
-          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-semibold">
+          <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-semibold">
             5th Sem • Ongoing
           </span>
         </div>
 
         <div className="my-auto flex items-center justify-center">
-          <div className="w-full rounded-xl bg-white/8 border border-violet-400/25 p-3.5 flex items-center gap-3.5 backdrop-blur-sm">
-            <div className="w-11 h-11 rounded-xl bg-violet-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0">
+          <div className="w-full rounded-xl bg-white/18 border border-white/35 p-3.5 flex items-center gap-3.5 backdrop-blur-md shadow-lg">
+            <div className="w-11 h-11 rounded-xl bg-white/25 border border-white/40 flex items-center justify-center text-white shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div className="space-y-1 min-w-0">
               <p className="text-xs font-semibold text-white truncate">
                 Verified Home Service Professionals
               </p>
-              <p className="text-[10px] text-slate-300 leading-snug">
+              <p className="text-[10px] text-white/90 leading-snug">
                 Smart, secure &amp; cost-effective personal service platform
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+        <div className="flex items-center justify-between text-[10px] text-white/90">
           <span>Role: Cyber Security</span>
-          <span className="text-violet-300 font-medium">Minor Project</span>
+          <span className="font-semibold text-cyan-100">Minor Project</span>
         </div>
       </div>
     );
@@ -67,37 +68,37 @@ function ProjectVisualPreview({
   if (kind === 'brute-force') {
     return (
       <div
-        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#0d1629] via-[#1a1333] to-[#240e27] p-4 flex flex-col justify-between overflow-hidden select-none`}
+        className={`relative w-full ${heightClass} bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 p-4 flex flex-col justify-between overflow-hidden select-none`}
       >
-        <div className="flex items-center justify-between text-[10px] text-slate-300 border-b border-white/10 pb-2">
-          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-rose-300">
-            <Lock className="w-3 h-3 text-rose-400" />
+        <div className="flex items-center justify-between text-[10px] text-white/90 border-b border-white/25 pb-2">
+          <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-white">
+            <Lock className="w-3 h-3 text-amber-200" />
             BRUTE FORCE SIMULATOR
           </div>
-          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[9px] font-semibold">
+          <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-semibold">
             4th Sem
           </span>
         </div>
 
         <div className="my-auto grid grid-cols-1 gap-2.5">
-          <div className="rounded-xl bg-white/8 border border-rose-400/30 p-3 flex items-center gap-3 backdrop-blur-sm">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/35 flex items-center justify-center text-rose-300 shrink-0">
+          <div className="rounded-xl bg-white/18 border border-white/35 p-3 flex items-center gap-3 backdrop-blur-md shadow-lg">
+            <div className="w-10 h-10 rounded-xl bg-white/25 border border-white/40 flex items-center justify-center text-white shrink-0">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div className="space-y-1 min-w-0">
               <p className="text-xs font-semibold text-white truncate">
                 Failed Attempt Monitor (5/5 Trigger)
               </p>
-              <p className="text-[10px] text-slate-300 leading-snug">
+              <p className="text-[10px] text-white/90 leading-snug">
                 Tracks failed logins &amp; sends automated SMTP Security Alert emails
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+        <div className="flex items-center justify-between text-[10px] text-white/90">
           <span>Python • Flask • Flask-Mail</span>
-          <span className="text-rose-300 font-medium">Auth Security Demo</span>
+          <span className="font-semibold text-amber-100">Auth Security Demo</span>
         </div>
       </div>
     );
@@ -105,47 +106,47 @@ function ProjectVisualPreview({
 
   return (
     <div
-      className={`relative w-full ${heightClass} bg-gradient-to-br from-[#120428] via-[#1b083b] to-[#08122b] p-4 flex flex-col justify-between overflow-hidden select-none`}
+      className={`relative w-full ${heightClass} bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 p-4 flex flex-col justify-between overflow-hidden select-none`}
     >
-      <div className="flex items-center justify-between text-[10px] text-violet-200/80 border-b border-white/10 pb-2">
-        <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-cyan-300">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+      <div className="flex items-center justify-between text-[10px] text-white/90 border-b border-white/25 pb-2">
+        <div className="flex items-center gap-1.5 font-display font-semibold tracking-wider text-white">
+          <span className="w-2 h-2 rounded-full bg-amber-300" />
           MY NOTES APP
         </div>
-        <span className="px-2 py-0.5 rounded bg-white/10 text-[9px] text-violet-200">
+        <span className="px-2 py-0.5 rounded-full bg-white/20 text-[9px] font-semibold text-white">
           3rd Sem
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 my-auto py-2">
-        <div className="rounded-xl bg-white/10 border border-pink-400/35 p-2.5 space-y-1.5 backdrop-blur-sm">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-cyan-300">
+        <div className="rounded-xl bg-white/18 border border-white/35 p-2.5 space-y-1.5 backdrop-blur-md">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-white">
             <FileEdit className="w-3 h-3" />
             <span>Personal Note</span>
           </div>
-          <div className="h-1.5 w-4/5 rounded bg-white/25" />
-          <div className="h-1.5 w-3/5 rounded bg-white/15" />
-          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-300">
+          <div className="h-1.5 w-4/5 rounded bg-white/40" />
+          <div className="h-1.5 w-3/5 rounded bg-white/25" />
+          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-white/25 text-white">
             Custom Font &amp; Link
           </span>
         </div>
 
-        <div className="rounded-xl bg-white/10 border border-cyan-400/35 p-2.5 space-y-1.5 backdrop-blur-sm">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-300">
+        <div className="rounded-xl bg-white/18 border border-white/35 p-2.5 space-y-1.5 backdrop-blur-md">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-100">
             <Bell className="w-3 h-3" />
             <span>Task Reminder</span>
           </div>
-          <div className="h-1.5 w-3/4 rounded bg-white/25" />
-          <div className="h-1.5 w-2/3 rounded bg-white/15" />
-          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-violet-400/25 text-violet-200">
+          <div className="h-1.5 w-3/4 rounded bg-white/40" />
+          <div className="h-1.5 w-2/3 rounded bg-white/25" />
+          <span className="inline-block text-[9px] px-1.5 py-0.5 rounded bg-white/25 text-white">
             Web Audio Alert
           </span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] text-slate-300/80">
+      <div className="flex items-center justify-between text-[10px] text-white/90">
         <span>HTML • CSS • LocalStorage</span>
-        <span className="text-cyan-300 font-medium">Notes + Reminders</span>
+        <span className="font-semibold text-emerald-100">Notes + Reminders</span>
       </div>
     </div>
   );
@@ -172,36 +173,42 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 relative bg-slate-50/70 dark:bg-[#090f20] border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-24 relative bg-slate-50/55 dark:bg-[#090f20]/55 border-t border-slate-200/80 dark:border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
-            Academic &amp; Personal Builds
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            My <span className="text-accent-gradient">Projects</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Projects developed across my 3rd, 4th, and 5th semesters in Cyber Security, Python, and Web apps.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Academic & Personal Builds"
+          titlePrefix="My"
+          titleHighlight="Projects"
+          subtitle="Projects developed across my 3rd, 4th, and 5th semesters in Cyber Security, Python, and Web apps."
+          className="mb-16"
+        />
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {projects.map((project, idx) => (
-            <motion.article
+          {projects.map((project, idx) => {
+            const projAccents: Record<ProjectItem['previewKind'], CardAccent> = {
+              fixigo: 'indigo',
+              'brute-force': 'pink',
+              'my-notes': 'emerald',
+            };
+            const btnGradients: Record<ProjectItem['previewKind'], string> = {
+              fixigo: 'from-violet-600 via-indigo-600 to-cyan-500',
+              'brute-force': 'from-rose-500 via-pink-600 to-amber-500',
+              'my-notes': 'from-emerald-500 via-teal-500 to-sky-500',
+            };
+            return (
+            <TiltCard
               key={project.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
+              accent={projAccents[project.previewKind]}
+              showTopAccent={false}
+              delay={idx * 0.08}
+              className="rounded-2xl overflow-hidden flex flex-col justify-between group"
             >
+              <div className="flex flex-col justify-between h-full">
               <div>
                 <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
-                  <div className="transition-transform duration-500 group-hover:scale-[1.02]">
+                  <div className="transition-transform duration-500 group-hover:scale-[1.03]">
                     <ProjectVisualPreview kind={project.previewKind} />
                   </div>
                 </div>
@@ -253,14 +260,16 @@ export default function Projects() {
               </div>
 
               <div className="px-6 pb-6 pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5">
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setSelectedProject(project)}
-                  className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition-all shadow-sm shadow-violet-600/20 cursor-pointer"
+                  className={`shine-on-hover flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${btnGradients[project.previewKind]} hover:brightness-110 text-white text-xs font-semibold transition-all shadow-sm cursor-pointer`}
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View Details</span>
-                </button>
+                </motion.button>
 
                 {project.githubUrl && (
                   <a
@@ -286,8 +295,10 @@ export default function Projects() {
                   </a>
                 )}
               </div>
-            </motion.article>
-          ))}
+              </div>
+            </TiltCard>
+            );
+          })}
         </div>
       </div>
 

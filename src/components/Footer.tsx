@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="py-10 bg-white dark:bg-[#050814] border-t border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-5">
         <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
-          <span className="w-8 h-8 rounded-lg bg-violet-600/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 text-white flex items-center justify-center shadow-sm">
             <Shield className="w-4 h-4" />
           </span>
           <span>{personal.name}</span>
